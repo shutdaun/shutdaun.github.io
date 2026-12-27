@@ -3,37 +3,154 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Российские сайты из списка geosite и ваши домены идут напрямую, остальное - через указанный SOCKS5 или прокси браузера."
+    />
     <title>Bypass proxy (ru)</title>
-    <link rel="stylesheet" href="css/landing.css" />
+    <link rel="icon" href="icon-128.png" />
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <main class="stage">
-      <p class="lang">
-        <button type="button" class="lang__btn" data-lang="ru" aria-pressed="true">RU</button>
-        <span class="lang__sep" aria-hidden="true">/</span>
-        <button type="button" class="lang__btn" data-lang="en" aria-pressed="false">EN</button>
-      </p>
+    <main>
+      <header class="head">
+        <img class="head__icon" src="icon-128.png" alt="" width="64" height="64" />
+        <div class="head__text">
+          <h1>Bypass proxy (ru)</h1>
+          <p lang="ru">
+            Российские сайты из списка geosite и ваши домены идут напрямую, остальное - через указанный SOCKS5 или прокси браузера.
+          </p>
+          <p lang="en" hidden>
+            Russian sites from the geosite list and your domains go directly, everything else goes through the specified SOCKS5 or the browser proxy.
+          </p>
+        </div>
+        <p class="lang">
+          <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+          <span>/</span>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </p>
+      </header>
 
-      <button type="button" class="open" data-open data-i18n="open">Расширения Firefox</button>
+      <section lang="ru">
+        <h2>Как работает</h2>
+        <p>
+          Расширение смотрит на имя хоста каждого запроса и выбирает маршрут. Российские домены из списка geosite и ваши правила идут напрямую, остальное - через указанный SOCKS5 или прокси браузера.
+        </p>
+        <p>
+          Если SOCKS5 не задан, используется прокси, настроенный в самом Firefox. Самостоятельно переключаться на прямое соединение расширение не станет.
+        </p>
+      </section>
+
+      <section lang="en" hidden>
+        <h2>How it works</h2>
+        <p>
+          The extension looks at the hostname of every request and picks a route. Russian domains from the geosite list and your rules go directly, everything else goes through the specified SOCKS5 or the browser proxy.
+        </p>
+        <p>
+          If SOCKS5 is not set, the proxy configured in Firefox itself is used. The extension will not fall back to a direct connection on its own.
+        </p>
+      </section>
+
+      <section lang="ru">
+        <h2>SOCKS5</h2>
+        <p>
+          Указываются хост и порт, логин и пароль необязательны. Переключатель «DNS через прокси» включён по умолчанию: DNS-запросы уходят через прокси, а не к провайдеру. Выключите его, если прокси не умеет резолвить имена.
+        </p>
+        <p>
+          Если прокси недоступен, запросы, которые должны были идти через него, вернут обычную сетевую ошибку.
+        </p>
+      </section>
+
+      <section lang="en" hidden>
+        <h2>SOCKS5</h2>
+        <p>
+          Provide a host and port; username and password are optional. The "DNS through proxy" toggle is on by default: DNS queries go through the proxy instead of your provider. Turn it off if the proxy cannot resolve names.
+        </p>
+        <p>
+          If the proxy is unreachable, requests that were meant to go through it return a regular network error.
+        </p>
+      </section>
+
+      <section lang="ru">
+        <h2>Список geosite</h2>
+        <p>
+          Список берётся из geosite.dat - бинарного файла с доменами по категориям. Расширение отбирает российские категории и разбирает файл локально.
+        </p>
+        <p>
+          Файл хранится локально и обновляется по расписанию: каждый день, раз в неделю или раз в месяц. Если обновление не удалось, продолжает работать предыдущий список.
+        </p>
+      </section>
+
+      <section lang="en" hidden>
+        <h2>Geosite list</h2>
+        <p>
+          The list comes from geosite.dat, a binary file with domains grouped by category. The extension selects the Russian categories and parses the file locally.
+        </p>
+        <p>
+          The file is stored locally and updated on a schedule: daily, weekly or monthly. If an update fails, the previous list keeps working.
+        </p>
+      </section>
+
+      <section lang="ru">
+        <h2>Свои правила</h2>
+        <p>Кроме автоматического списка можно добавить свои правила. Они тоже идут напрямую.</p>
+        <ul class="rules">
+          <li><code>example.com</code> - хост и все поддомены, любой путь</li>
+          <li><code>*.local</code> - только поддомены, сам local не обходит</li>
+          <li><code>https://site.ru/path</code> - только этот путь</li>
+          <li><code>*://*.cdn.net/*</code> - любая схема, поддомены и любой путь</li>
+        </ul>
+      </section>
+
+      <section lang="en" hidden>
+        <h2>Custom rules</h2>
+        <p>Besides the automatic list, you can add your own rules. They go directly as well.</p>
+        <ul class="rules">
+          <li><code>example.com</code> - the host and all subdomains, any path</li>
+          <li><code>*.local</code> - subdomains only, local itself is not bypassed</li>
+          <li><code>https://site.ru/path</code> - this path only</li>
+          <li><code>*://*.cdn.net/*</code> - any scheme, subdomains and any path</li>
+        </ul>
+      </section>
+
+      <section lang="ru">
+        <h2>Приватность</h2>
+        <p>
+          Расширение не собирает и не передаёт данные пользователей. Само оно скачивает только файл со списком доменов.
+        </p>
+      </section>
+
+      <section lang="en" hidden>
+        <h2>Privacy</h2>
+        <p>
+          The extension does not collect or transmit user data. Its only own network request is downloading the domain list.
+        </p>
+      </section>
+
+      <section lang="ru">
+        <h2>Установка</h2>
+        <p>Установите расширение из AMO, откройте настройки и укажите SOCKS5, если он нужен.</p>
+        <div class="actions">
+          <a class="btn" href="https://addons.mozilla.org/en-US/firefox/addon/bypass-proxy-ru/">Установить из AMO</a>
+        </div>
+      </section>
+
+      <section lang="en" hidden>
+        <h2>Install</h2>
+        <p>Install the extension from AMO, open the options page and set SOCKS5 if needed.</p>
+        <div class="actions">
+          <a class="btn" href="https://addons.mozilla.org/en-US/firefox/addon/bypass-proxy-ru/">Install from AMO</a>
+        </div>
+      </section>
+
+      <footer>
+        <a href="https://github.com/shutdaun/bypass-proxy-ru/issues">Issues</a>
+        <a href="https://github.com/shutdaun/bypass-proxy-ru/blob/main/PRIVACY.md">Privacy</a>
+        <a href="https://github.com/shutdaun/bypass-proxy-ru/blob/main/CHANGELOG.md">Changelog</a>
+      </footer>
     </main>
 
-    <div class="modal" data-modal hidden>
-      <div class="modal__backdrop" data-close></div>
-
-      <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="ext-name">
-        <button type="button" class="modal__close" data-close data-i18n-close aria-label="Закрыть">
-          <span aria-hidden="true">&times;</span>
-        </button>
-
-        <a class="ext" href="about.html">
-          <img class="ext__icon" src="img/icon-128.png" alt="" width="72" height="72" />
-          <span class="ext__name" id="ext-name">Bypass proxy (ru)</span>
-          <span class="ext__text" data-i18n="extText">Российские сайты напрямую, остальное через SOCKS5</span>
-          <span class="ext__go" data-i18n="go">Описание</span>
-        </a>
-      </div>
-    </div>
-
-    <script src="js/site.js"></script>
+    <script src="site.js"></script>
   </body>
 </html>
